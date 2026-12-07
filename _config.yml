@@ -1,0 +1,7 @@
+# Site settings -- edit these
+title: "Kellen's Blog"
+tagline: "Notes and things."
+author: "Kellen"
+
+markdown: kramdown
+permalink: /:year/:month/:day/:title/

@@ -1,0 +1,9 @@
+---
+layout: default
+---
+<p class="date">{{ page.date | date: "%A, %B %-d, %Y" }}</p>
+<div class="post">
+  <h2>{{ page.title }}</h2>
+  {{ content }}
+</div>
+<p><a href="{{ '/' | relative_url }}">&laquo; Home</a></p>

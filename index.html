@@ -1,0 +1,11 @@
+---
+layout: default
+---
+{% for post in site.posts limit:10 %}
+<p class="date">{{ post.date | date: "%A, %B %-d, %Y" }}</p>
+<div class="post">
+  <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+  {{ post.excerpt }}
+  <p class="more"><a href="{{ post.url | relative_url }}">Read more &raquo;</a></p>
+</div>
+{% endfor %}

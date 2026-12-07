@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} - {% endif %}{{ site.title }}</title>
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+  <div id="page">
+    <header id="header">
+      <h1><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>
+      <p class="tagline">{{ site.tagline }}</p>
+    </header>
+
+    <div id="layout">
+      <main id="content">
+        {{ content }}
+      </main>
+
+      <aside id="sidebar">
+        <h3>Links</h3>
+        <ul>
+          <li><a href="{{ '/' | relative_url }}">Home</a></li>
+          <li><a href="{{ '/about/' | relative_url }}">About</a></li>
+          <li><a href="{{ '/archive/' | relative_url }}">Archive</a></li>
+        </ul>
+
+        <h3>Recent Posts</h3>
+        <ul>
+          {% for post in site.posts limit:5 %}
+          <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </aside>
+    </div>
+
+    <footer id="footer">
+      &copy; {{ site.time | date: "%Y" }} {{ site.author }}
+    </footer>
+  </div>
+</body>
+</html>
